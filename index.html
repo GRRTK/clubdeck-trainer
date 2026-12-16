@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClubDeck Trainer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◉</span> ClubDeck <b>Trainer</b></div>
+    <div class="status"></div>
+    <div class="top-actions">
+      <button class="tbtn usb-btn" data-ctl="usb">⏏ USB einstecken</button>
+      <button class="tbtn keys-btn">⌨ Tastatur</button>
+      <button class="tbtn lessons-btn">🎓 Lektionen</button>
+    </div>
+    <input type="file" id="file" accept="audio/*" multiple hidden>
+  </header>
+
+  <main class="stage">
+    <section class="deck" data-deck="0"></section>
+    <section class="mixer"></section>
+    <section class="deck" data-deck="1"></section>
+    <aside class="lessons"></aside>
+  </main>
+
+  <footer class="helpbar">
+    <b>Hilfe</b><span>Fahr mit der Maus über ein Bedienelement, um zu sehen, was es tut. Unter „Lektionen“ findest du geführte Übungen.</span>
+  </footer>
+
+  <div class="keys hidden">
+    <div class="keys-box">
+      <button class="close">✕</button>
+      <h2>Tastatur</h2>
+      <table>
+        <tr><th></th><th>Player 1</th><th>Player 2</th></tr>
+        <tr><td>PLAY/PAUSE</td><td>Q</td><td>P</td></tr>
+        <tr><td>CUE (halten)</td><td>A</td><td>L</td></tr>
+        <tr><td>Hot Cue A–D</td><td>1 2 3 4</td><td>7 8 9 0</td></tr>
+        <tr><td>LOOP IN / OUT</td><td>W / E</td><td>U / I</td></tr>
+        <tr><td>RELOOP/EXIT</td><td>R</td><td>O</td></tr>
+        <tr><td>4/8 BEAT LOOP</td><td>S</td><td>K</td></tr>
+        <tr><td>BEAT JUMP ◀ ▶</td><td>Y / X</td><td>, / .</td></tr>
+        <tr><td>BEAT SYNC</td><td>F</td><td>J</td></tr>
+        <tr><td>Hot Cue löschen</td><td colspan="2">Shift + Pad (oder DELETE halten)</td></tr>
+      </table>
+      <p class="muted">Maus: Jog-Mitte ziehen = Scratch (Vinyl), Jog-Rand ziehen = Pitch Bend, Mausrad auf dem Jog = Nudge. Knöpfe: ziehen oder Mausrad, Doppelklick = Mitte. Tempo-Fader: Doppelklick = 0 %.</p>
+    </div>
+  </div>
+
+  <div class="start">
+    <div class="start-box">
+      <div class="logo big">◉</div>
+      <h1>ClubDeck Trainer</h1>
+      <p>Übe die Bedienung moderner Club-Player: CUE, Hot Cues, Loops, Beat Jump, Slip, Sync, Tempo und Beatmatching. Mit eingebauten Demo-Tracks und geführten Lektionen.</p>
+      <button class="start-btn">Starten</button>
+      <p class="start-msg muted">Kopfhörer oder Boxen an. Am besten in Chrome oder Edge.</p>
+      <p class="disclaimer">Unabhängiges Übungsprojekt, nicht mit einem Hersteller verbunden.</p>
+    </div>
+  </div>
+
+  <script src="js/worklet.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/display.js"></script>
+  <script src="js/help.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
