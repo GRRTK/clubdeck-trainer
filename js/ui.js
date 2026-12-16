@@ -247,17 +247,28 @@ class DeckUI {
     this.bindJog();
 
     // Drag & Drop
+    // dragenter/dragleave feuern bei jedem Kind-Element. Daher nur zurücksetzen,
+    // wenn der Zeiger das Deck wirklich verlässt.
     const screen = this.$('.screen');
+    const isFileDrag = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
     this.root.addEventListener('dragover', (e) => {
+      if (!isFileDrag(e)) return;
       e.preventDefault();
+      e.stopPropagation();
+      e.dataTransfer.dropEffect = 'copy';
       screen.classList.add('drop');
     });
-    this.root.addEventListener('dragleave', () => screen.classList.remove('drop'));
+    this.root.addEventListener('dragleave', (e) => {
+      if (!e.relatedTarget || !this.root.contains(e.relatedTarget)) screen.classList.remove('drop');
+    });
     this.root.addEventListener('drop', async (e) => {
+      if (!isFileDrag(e)) return;
       e.preventDefault();
+      e.stopPropagation();
       screen.classList.remove('drop');
       const added = await this.app.addFiles(e.dataTransfer.files);
-      if (added.length) d.load(added[0]);
+      if (!added.length) return;
+      if (!d.load(added[0])) d.toast('Deck spielt – Track liegt jetzt unter USB');
     });
   }
 

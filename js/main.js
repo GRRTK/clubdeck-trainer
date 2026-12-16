@@ -125,6 +125,23 @@ function bindHelp() {
   });
 }
 
+// Dateien, die neben ein Deck fallen, nicht vom Browser öffnen lassen,
+// sondern in die USB-Quelle aufnehmen.
+function bindGlobalDrop() {
+  const isFileDrag = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  window.addEventListener('dragover', (e) => {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = app.library ? 'copy' : 'none';
+  });
+  window.addEventListener('drop', async (e) => {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    if (app.library) await app.addFiles(e.dataTransfer.files);
+  });
+}
+bindGlobalDrop();
+
 function bindTopbar() {
   const file = document.querySelector('#file');
   document.querySelector('.usb-btn').addEventListener('click', () => file.click());
